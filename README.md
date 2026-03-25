@@ -1,42 +1,58 @@
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Thalassemia Prediction System
+## Overview
+This project predicts whether a person is **Normal, Carrier, or Patient** based on input data using a machine learning model.
+It includes:
+* Frontend (React)
+* Backend (FastAPI)
+* Machine Learning model (Logistic Regression)
+## How to Run the Project
+1. Train the Model
+Go to the project folder and run:
+cd ml_artifacts
+python train_model.py
+This will create:
+* thalassemia_model.pkl
+* metadata.pkl
+2. Run Frontend
+cd frontend
+npm install
 npm run dev
-```
+Frontend will run at:
+http://localhost:8080
+## How to Use
+1. Open the frontend
+2. Fill the assessment form
+3. Click submit
+4. The system sends data to backend
+5. Model predicts result
+6. Output is shown on screen
+## API Endpoint
+POST `/predict`
+Example input:
 
-**Edit a file directly in GitHub**
+{
+  "age": 22,
+  "sex": "male",
+  "ethnicity": "south-asian",
+  "familyHistory": "no",
+  "parentsRelated": "no",
+  "fatigue": "mild",
+  "paleSkin": "none",
+  "boneDeformities": "no",
+  "slowGrowth": "no",
+  "abdominalSwelling": "no",
+  "breathlessness": "no",
+  "anemiaHistory": "no",
+  "frequentInfections": "no",
+  "bloodTransfusions": "no",
+  "ironIntake": "normal",
+  "chronicIllness": "no"
+}
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
+## Checking Accuracy
+Run:
+python train_model.py
+You will see:
+* Accuracy
+* Classification report
+* Confusion matrix

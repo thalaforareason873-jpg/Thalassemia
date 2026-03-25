@@ -6,11 +6,15 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import (classification_report, confusion_matrix,
-                             roc_auc_score, roc_curve)
-from sklearn.model_selection import (StratifiedKFold, cross_val_score,
-                                     train_test_split)
-from sklearn.preprocessing import label_binarize
+from sklearn.metrics import (
+    classification_report,
+    confusion_matrix,
+    roc_auc_score,
+    roc_curve,
+)
+from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler, label_binarize
 
 # =====================================
 # CATEGORY ENCODING (Frontend aligned)
@@ -78,11 +82,14 @@ def train(csv_path: str, out_dir: str = "ml_artifacts"):
         X, y, test_size=0.2, stratify=y, random_state=42
     )
 
-    model = LogisticRegression(
+    model = Pipeline([
+    ("scaler", StandardScaler()),
+    ("clf", LogisticRegression(
         max_iter=1000,
         multi_class="multinomial",
         solver="lbfgs"
-    )
+    ))
+])
 
     model.fit(X_train, y_train)
 
@@ -141,7 +148,7 @@ def train(csv_path: str, out_dir: str = "ml_artifacts"):
     # Save Model
     # ==========================
 
-    out = Path(out_dir)
+    out = Path(__file__).parent
     out.mkdir(exist_ok=True)
 
     joblib.dump(model, out / "thalassemia_model.pkl")
